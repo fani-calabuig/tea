@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusTEA: Sensibilització i Inclusió Educativa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .sensory-noise {
+            animation: jitter 0.15s infinite;
+        }
+
+        @keyframes jitter {
+            0% { transform: translate(0,0); filter: brightness(1.1) contrast(1.2); }
+            25% { transform: translate(2px, -2px); filter: brightness(1.3) saturate(1.5); }
+            50% { transform: translate(-2px, 2px); filter: contrast(1.8); }
+            75% { transform: translate(2px, 2px); filter: saturate(2.5) brightness(0.9); }
+            100% { transform: translate(0,0); }
+        }
+
+        .audio-wave {
+            display: inline-block;
+            width: 6px;
+            background: #ef4444;
+            margin: 0 2px;
+            animation: wave 0.5s infinite ease-in-out;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 10px; }
+            50% { height: 40px; }
+        }
+
+        .nav-active {
+            color: #2563eb;
+            border-bottom: 2px solid #2563eb;
+        }
+
+        .strategy-icon {
+            @apply w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-4 shadow-sm;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navegació Superior -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="showSection('inici')">
+                <span class="text-3xl">🧩</span>
+                <span class="font-bold text-2xl tracking-tight">Focus<span class="text-blue-600">TEA</span></span>
+            </div>
+            <div class="flex gap-6 lg:gap-8 text-xs lg:text-sm font-semibold text-slate-600">
+                <button onclick="showSection('inici')" id="nav-inici" class="hover:text-blue-600 transition py-1">Inici</button>
+                <button onclick="showSection('simulador')" id="nav-simulador" class="hover:text-blue-600 transition py-1">Experiència</button>
+                <button onclick="showSection('estrategies')" id="nav-estrategies" class="hover:text-blue-600 transition py-1">Estratègies</button>
+                <button onclick="showSection('mites')" id="nav-mites" class="hover:text-blue-600 transition py-1">Mites</button>
+                <button onclick="showSection('recursos')" id="nav-recursos" class="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700 transition shadow-sm">Recursos</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contingut Principal -->
+    <main class="max-w-6xl mx-auto px-6 py-12">
+
+        <!-- SECCIÓ INICI -->
+        <section id="inici" class="section-content">
+            <div class="flex flex-col lg:row-reverse lg:flex-row items-center gap-16 mb-20">
+                <div class="lg:w-1/2">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Comunitat Educativa Inclusiva</span>
+                    <h2 class="text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">Mirem el món des de la <span class="gradient-text">neurodiversitat</span>.</h2>
+                    <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                        L'educació inclusiva és un dret fonamental, no una opció pedagògica. Aquesta eina neix per acompanyar el personal docent, les famílies i l'alumnat en la comprensió del Trastorn de l'Espectre Autista (TEA). Basem el nostre enfocament en el <strong>model social de la discapacitat</strong>: no és la persona qui s'ha "d'adaptar", sinó l'entorn qui s'ha de transformar per eliminar les barreres a la participació.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="showSection('simulador')" class="bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-slate-800 transition shadow-lg">Activar simulador</button>
+                        <button onclick="showSection('estrategies')" class="border-2 border-slate-200 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition">Veure estratègies</button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -z-10 top-0 left-0 w-full h-full bg-blue-200 rounded-3xl rotate-3"></div>
+                        <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=1000" alt="Alumnat col·laborant en una aula inclusiva" class="rounded-3xl shadow-xl relative z-10">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- S'han eliminat Marc Normatiu i Rigor Científic, es manté Llenguatge Inclusiu i s'afegeix un eix sobre l'Entorn -->
+                <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm card">
+                    <div class="text-3xl mb-6">🗣️</div>
+                    <h3 class="font-bold text-xl mb-3">Llenguatge Inclusiu</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Utilitzem termes que visibilitzen totes les persones sense biaixos de gènere ni estigmatització, posant sempre la persona al centre de tota intervenció educativa.</p>
+                </div>
+                <div class="bg-white p-10 rounded-[2.5rem] border border-slate-100 shadow-sm card">
+                    <div class="text-3xl mb-6">🏘️</div>
+                    <h3 class="font-bold text-xl mb-3">Transformació de l'Entorn</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed">Centrem els nostres esforços en l'adaptació dels espais i les metodologies per garantir que l'alumnat amb TEA pugui participar en igualtat de condicions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ SIMULADOR -->
+        <section id="simulador" class="section-content hidden">
+            <div class="max-w-5xl mx-auto">
+                <header class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Experiència de Hipersensibilitat Sensorial</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto text-lg">
+                        Saps per què un infant amb TEA pot tapar-se les orelles o tancar els ulls en una aula? Experimenta com el cervell processa els estímuls quan no pot filtrar la informació irrellevant.
+                    </p>
+                </header>
+
+                <div class="bg-white rounded-[3rem] shadow-2xl p-8 lg:p-12 border border-slate-50">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <div id="visual-target" class="aspect-[4/3] bg-slate-200 rounded-3xl overflow-hidden relative shadow-inner">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1200" alt="Aula de primària amb molts elements visuals" class="w-full h-full object-cover transition-all duration-300">
+                            <div id="noise-overlay" class="absolute inset-0 bg-white opacity-0 mix-blend-overlay pointer-events-none"></div>
+                        </div>
+
+                        <div class="space-y-10">
+                            <div>
+                                <h4 class="text-xs font-black text-blue-600 uppercase tracking-widest mb-6">Interruptors d'estimulació</h4>
+                                <div class="space-y-6">
+                                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-center justify-between group">
+                                        <div class="pr-4">
+                                            <span class="block font-bold text-lg">Sobrecàrrega Visual</span>
+                                            <span class="text-xs text-slate-500 leading-tight">Simula la fragmentació i la irritabilitat de la llum.</span>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="toggle-visual" onchange="updateSensory()" class="sr-only peer">
+                                            <div class="w-14 h-7 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-blue-600"></div>
+                                        </label>
+                                    </div>
+
+                                    <div class="bg-slate-50 p-6 rounded-3xl border border-slate-100 flex items-center justify-between">
+                                        <div class="pr-4">
+                                            <span class="block font-bold text-lg">Saturació Auditiva</span>
+                                            <span class="text-xs text-slate-500 leading-tight">Activa el so per sentir la "manca de filtre" auditiu.</span>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="toggle-audio" onchange="updateSensory()" class="sr-only peer">
+                                            <div class="w-14 h-7 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[4px] after:left-[4px] after:bg-white after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-red-600"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="wave-container" class="hidden flex items-end justify-center h-16 gap-1">
+                                <div class="audio-wave" style="animation-delay: 0.1s"></div>
+                                <div class="audio-wave" style="animation-delay: 0.3s"></div>
+                                <div class="audio-wave" style="animation-delay: 0.2s"></div>
+                                <div class="audio-wave" style="animation-delay: 0.5s"></div>
+                                <div class="audio-wave" style="animation-delay: 0.1s"></div>
+                                <div class="audio-wave" style="animation-delay: 0.4s"></div>
+                            </div>
+
+                            <p class="text-sm text-slate-500 bg-blue-50 p-4 rounded-2xl italic border-l-4 border-blue-400">
+                                <strong>Nota:</strong> Quan s'activen ambdós, la capacitat de concentració desapareix. Per a molts alumnes, el dia a dia escolar se sent així sense les adaptacions adequades.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ ESTRATÈGIES A L'AULA -->
+        <section id="estrategies" class="section-content hidden">
+            <header class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Estratègies pràctiques per a l'aula</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto text-lg">
+                    Guia de recursos i bones pràctiques per facilitar la inclusió i l'aprenentatge de l'alumnat amb TEA en entorns ordinaris.
+                </p>
+            </header>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm card">
+                    <div class="strategy-icon bg-blue-100 text-blue-600">📅</div>
+                    <h3 class="font-bold text-xl mb-4">Estructuració de l'entorn</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <li class="flex gap-2"><span>•</span> <strong>Agendes Visuals:</strong> Utilitzar pictogrames o fotografies per seqüenciar les activitats del dia.</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Anticipació de Canvis:</strong> Avisar amb temps si hi haurà una substitució, una excursió o un canvi d'aula.</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Organització Espacial:</strong> Definir clarament les zones de l'aula (on es treballa, on es descansa, on es menja).</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Instruccions Pas a Pas:</strong> Fragmentar les tasques complexes en petits passos numerats i visuals.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm card">
+                    <div class="strategy-icon bg-purple-100 text-purple-600">🗣️</div>
+                    <h3 class="font-bold text-xl mb-4">Comunicació Inclusiva</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <li class="flex gap-2"><span>•</span> <strong>Llenguatge Literal:</strong> Evitar el sarcasme, les metàfores o les frases fetes sense explicació prèvia.</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Temps d'Espera:</strong> Donar entre 5 i 10 segons perquè l'infant processi la pregunta abans d'insistir.</li>
+                        <li class="flex gap-2"><span>•</span> <strong>SAAC:</strong> Implementar Sistemes Augmentatius i Alternatius de Comunicació (com el mètode PECS o llibretes de comunicació).</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Suport Visual Permanent:</strong> Acompanyar les ordres verbals amb gestos o suports gràfics.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm card">
+                    <div class="strategy-icon bg-orange-100 text-orange-600">👂</div>
+                    <h3 class="font-bold text-xl mb-4">Adaptació Sensorial</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <li class="flex gap-2"><span>•</span> <strong>Espais de Calma:</strong> Crear un "racó de la pau" amb baixa estimulació visual i auditiva per a moments de desregulació.</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Materials de Suport:</strong> Tenir disponibles auriculars de cancel·lació de soroll o elements de pressió (manteletes de pes).</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Control de la Il·luminació:</strong> Prioritzar la llum natural i evitar els fluorescents que parpellegen o fan soroll.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm card">
+                    <div class="strategy-icon bg-emerald-100 text-emerald-600">🤝</div>
+                    <h3 class="font-bold text-xl mb-4">Socialització i Pati</h3>
+                    <ul class="space-y-3 text-slate-600 text-sm leading-relaxed">
+                        <li class="flex gap-2"><span>•</span> <strong>Patis Dinamitzats:</strong> Proposar jocs amb regles visuals i estructurades per evitar l'aïllament.</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Històries Socials:</strong> Relats curts per explicar situacions noves o conflictes habituals (com demanar un torn).</li>
+                        <li class="flex gap-2"><span>•</span> <strong>Cercle d'Amics:</strong> Sensibilitzar el grup classe per crear una xarxa de suports naturals entre iguals.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white p-10 rounded-[3rem] shadow-xl overflow-hidden relative">
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold mb-4">El concepte clau: Disseny Universal per a l'Aprenentatge (DUA)</h3>
+                    <p class="text-slate-300 mb-6">
+                        Moltes d'aquestes estratègies no només beneficien l'alumnat amb TEA, sinó que fan l'aula més clara i accessible per a <strong>tota</strong> la classe. Un entorn estructurat redueix l'ansietat de tothom.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <span class="bg-white/10 px-4 py-2 rounded-lg text-xs border border-white/20">Flexibilitat</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-lg text-xs border border-white/20">Accessibilitat</span>
+                        <span class="bg-white/10 px-4 py-2 rounded-lg text-xs border border-white/20">Equitat</span>
+                    </div>
+                </div>
+                <div class="absolute -bottom-12 -right-12 text-9xl opacity-10">🎓</div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ MITES -->
+        <section id="mites" class="section-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <header class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4 text-slate-900">Mites contra Realitats</h2>
+                    <p class="text-slate-600">Reflexionem sobre les idees preconcebudes per construir una mirada més ajustada.</p>
+                </header>
+                <div id="quiz-container" class="bg-white p-12 rounded-[3rem] shadow-xl border border-slate-100 min-h-[400px] flex flex-col justify-center"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ RECURSOS -->
+        <section id="recursos" class="section-content hidden">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Recursos per a l'ampliació</h2>
+                <p class="text-slate-600">Connectem amb fonts d'informació oficials i entitats referents en el sector.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm card">
+                    <h3 class="font-bold text-xl mb-6 text-blue-600">Entitats de suport</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><a href="https://fecautisme.cat/" target="_blank" class="font-bold hover:underline flex justify-between group">Fed. Catalana d'Autisme <span class="group-hover:translate-x-1 transition">→</span></a></li>
+                        <li><a href="http://www.autismo.org.es/" target="_blank" class="font-bold hover:underline flex justify-between group">Autismo España <span class="group-hover:translate-x-1 transition">→</span></a></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm card">
+                    <h3 class="font-bold text-xl mb-6 text-purple-600">Lectures i Guies</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><span class="font-bold block italic">"El cassó d'en Gerard"</span></li>
+                        <li><span class="font-bold block italic">"L'autisme: de la comprensió a la inclusió"</span></li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm card">
+                    <h3 class="font-bold text-xl mb-6 text-green-600">Materials Audiovisuals</h3>
+                    <ul class="space-y-4 text-sm">
+                        <li><span class="font-bold block">"Acadèmia d'especialistes"</span></li>
+                        <li><span class="font-bold block">"Cuerdas"</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 border-t py-16 bg-white border-slate-100">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <span class="text-2xl">🧩</span>
+                    <span class="font-extrabold text-xl tracking-tighter">FocusTEA</span>
+                </div>
+                <p class="text-slate-500 text-sm italic">Construint una comunitat educativa on totes les veus importen.</p>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-2 text-xs text-slate-400 font-medium">
+                <p>Dissenyat per Estefania Calabuig | Codificat per una IA © 2026</p>
+                <p>Ortografia revisada segons normativa IEC i ús de llenguatge no sexista.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- GESTIÓ D'ÀUDIO SINTÈTIC ---
+        let audioContext;
+        let oscillator;
+        let gainNode;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playHum() {
+            initAudio();
+            oscillator = audioContext.createOscillator();
+            gainNode = audioContext.createGain();
+            oscillator.type = 'sawtooth'; 
+            oscillator.frequency.setValueAtTime(120, audioContext.currentTime); 
+            
+            const lfo = audioContext.createOscillator();
+            lfo.frequency.setValueAtTime(5, audioContext.currentTime);
+            const lfoGain = audioContext.createGain();
+            lfoGain.gain.setValueAtTime(20, audioContext.currentTime);
+            lfo.connect(lfoGain);
+            lfoGain.connect(oscillator.frequency);
+            lfo.start();
+
+            gainNode.gain.setValueAtTime(0.05, audioContext.currentTime); 
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            oscillator.start();
+        }
+
+        function stopHum() {
+            if (oscillator) {
+                oscillator.stop();
+                oscillator.disconnect();
+            }
+        }
+
+        // --- NAVEGACIÓ ---
+        function showSection(id) {
+            document.querySelectorAll('.section-content').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('nav-active'));
+            
+            document.getElementById(id).classList.remove('hidden');
+            const navBtn = document.getElementById('nav-' + id);
+            if (navBtn) navBtn.classList.add('nav-active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- SIMULADOR ---
+        function updateSensory() {
+            const isVisual = document.getElementById('toggle-visual').checked;
+            const isAudio = document.getElementById('toggle-audio').checked;
+            const target = document.getElementById('visual-target');
+            const noise = document.getElementById('noise-overlay');
+            const waves = document.getElementById('wave-container');
+
+            if (isVisual) {
+                target.classList.add('sensory-noise');
+                noise.classList.remove('opacity-0');
+                noise.classList.add('opacity-50');
+            } else {
+                target.classList.remove('sensory-noise');
+                noise.classList.add('opacity-0');
+            }
+
+            if (isAudio) {
+                waves.classList.remove('hidden');
+                playHum();
+            } else {
+                waves.classList.add('hidden');
+                stopHum();
+            }
+        }
+
+        // --- QUIZ ---
+        const dadesQuiz = [
+            {
+                p: "L'alumnat amb TEA no té sentiments i prefereix estar sol.",
+                r: false,
+                e: "És un mite basat en la dificultat de lectura de les emocions. L'alumnat amb TEA té sentiments profunds i desitja la interacció social."
+            },
+            {
+                p: "L'autisme no és una malaltia, sinó una condició del neurodesenvolupament.",
+                r: true,
+                e: "Cert. El cervell de l'infant amb TEA està connectat de manera diferent."
+            },
+            {
+                p: "Les agendes visuals i les rutines ajuden a gestionar l'ansietat.",
+                r: true,
+                e: "Correcte. L'anticipació proporciona una estructura clara en un entorn que pot ser impredictible."
+            }
+        ];
+
+        let miteActual = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+            const item = dadesQuiz[miteActual];
+            container.innerHTML = `
+                <div class="text-2xl font-medium mb-12 text-center text-slate-800 italic leading-relaxed px-4">
+                    "${item.p}"
+                </div>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <button onclick="valida(true)" class="w-full sm:w-48 bg-emerald-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-emerald-700 transition shadow-md">REALITAT</button>
+                    <button onclick="valida(false)" class="w-full sm:w-48 bg-rose-600 text-white px-8 py-4 rounded-2xl font-bold hover:bg-rose-700 transition shadow-md">MITE</button>
+                </div>
+            `;
+        }
+
+        function valida(resposta) {
+            const container = document.getElementById('quiz-container');
+            const item = dadesQuiz[miteActual];
+            const correcte = (resposta === item.r);
+
+            container.innerHTML = `
+                <div class="text-center animate-in zoom-in duration-300">
+                    <div class="text-6xl mb-6">${correcte ? '🌟' : '💡'}</div>
+                    <h4 class="text-3xl font-bold mb-6 ${correcte ? 'text-emerald-700' : 'text-amber-700'}">${correcte ? 'Molt bé!' : 'Reflexionem-hi...'}</h4>
+                    <p class="text-slate-600 mb-10 text-lg leading-relaxed max-w-2xl mx-auto">${item.e}</p>
+                    <button onclick="següentMite()" class="bg-blue-600 text-white px-12 py-4 rounded-2xl font-bold shadow-lg hover:bg-blue-700 transition">
+                        ${miteActual < dadesQuiz.length - 1 ? 'Següent' : 'Reiniciar'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function següentMite() {
+            miteActual = (miteActual + 1) % dadesQuiz.length;
+            renderQuiz();
+        }
+
+        renderQuiz();
+        showSection('inici');
+    </script>
+</body>
+</html>
